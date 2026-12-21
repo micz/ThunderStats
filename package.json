@@ -33,5 +33,11 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "^14.0.9",
+      "editorconfig": "^4.0.3"
+    }
   }
 }

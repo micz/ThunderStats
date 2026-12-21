@@ -153,3 +153,5 @@ Code that reads the current date is tested with `vi.useFakeTimers()` + `vi.setSy
 ## Dependencies
 
 See `package.json`. Runtime libraries bundled into the addon: `vue`, `chart.js`, `vue-chartjs`, `vue3-tabs-component`, `@vueform/multiselect`, `@vuepic/vue-datepicker`, `@imengyu/vue3-context-menu`. Dev only: `vite`, `@vitejs/plugin-vue`, `esbuild`, `vitest`, `happy-dom`, `@vue/test-utils`.
+
+`package.json` also has `overrides` for security fixes in transitive dev dependencies: `js-beautify` (pulled in by `@vue/test-utils`) is forced to use `glob@^14.0.9` and `editorconfig@^4.0.3`, which depend on a non-vulnerable `minimatch`. Both packages are only used by the js-beautify CLI, not by `@vue/test-utils`. Remove the overrides once a `js-beautify` release depends on fixed versions.
